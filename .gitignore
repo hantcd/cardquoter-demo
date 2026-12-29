@@ -1,0 +1,18 @@
+.env
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+.claude/
+
+# Real statements must never be committed. Only invented ones live in samples/.
+test_data/
+backend/uploads/
+pocketbase/pb_data/
+pocketbase/pocketbase
+pocketbase/*.exe
+pocketbase/*.zip
+demo_report.html
