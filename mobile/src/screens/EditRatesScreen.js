@@ -271,6 +271,7 @@ export default function EditRatesScreen({ route, navigation }) {
         statementId,
         rateCardOverride,
         rates.their_terminal,
+        rates.terminal_count,
       );
       navigation.navigate('Quote', { quote: result, lastRates: rates });
     } catch (err) {

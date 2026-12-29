@@ -40,6 +40,23 @@ def test_terminal_cost_can_be_typed_in():
     assert after["their_costs"]["grand_total"] == pytest.approx(before["their_costs"]["grand_total"] + 30)
 
 
+def test_moving_a_fee_changes_the_quote():
+    fees = fees_from("northbank_coffee_house.pdf")
+    before = generate_quote(fees)
+    visa_debit = next(f for f in fees if f["name"] == "Visa Debit")
+    visa_debit.update(category="credit", category_confirmed=True)
+    after = generate_quote(fees)
+    # 18,400 of sales moves from 0.45% to 0.95%
+    assert after["our_costs"]["grand_total"] == pytest.approx(before["our_costs"]["grand_total"] + 92)
+    assert after["their_costs"]["grand_total"] == before["their_costs"]["grand_total"]
+
+
+def test_each_terminal_is_charged():
+    fees = fees_from("northbank_coffee_house.pdf")
+    one, three = generate_quote(fees), generate_quote(fees, terminal_count=3)
+    assert three["our_costs"]["terminal_total"] == 3 * one["our_costs"]["terminal_total"]
+
+
 def test_rate_guardrails():
     card = copy.deepcopy(DEFAULT_RATE_CARD)
     assert validate_rate_card(card) == {"valid": True, "warnings": [], "errors": [], "rate_card": card}

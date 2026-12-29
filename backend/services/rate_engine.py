@@ -53,6 +53,11 @@ def map_fee_to_rate_category(fee: dict) -> str | None:
     "commercial_credit", "international", "amex", "auth", "terminal",
     or None if the fee cannot be re-rated (compliance, gateway, etc.).
     """
+    # The consultant moved this fee by hand, so their choice beats the name.
+    if fee.get("category_confirmed"):
+        chosen = (fee.get("category") or "").lower()
+        return chosen if chosen in _CARD_CATEGORIES | {"auth", "terminal"} else None
+
     # Fixed monthly charges map to terminal category regardless of
     # how the extractor categorised them (may come in as "acquirer").
     name_lower = (fee.get("name") or "").lower()

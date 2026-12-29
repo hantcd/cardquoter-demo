@@ -88,10 +88,10 @@ export function statementFileRequest(statementId) {
   };
 }
 
-export async function generateQuote(statementId, rateCardOverride = null, theirTerminalOverride = 0) {
+export async function generateQuote(statementId, rateCardOverride = null, theirTerminalOverride = 0, terminalCount = 1) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 60_000);
-  const payload = { statement_id: statementId };
+  const payload = { statement_id: statementId, terminal_count: terminalCount };
   if (rateCardOverride) payload.rate_card_override = rateCardOverride;
   if (theirTerminalOverride > 0) payload.their_terminal_override = theirTerminalOverride;
   try {

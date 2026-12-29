@@ -59,9 +59,6 @@ export default function CategoryReviewScreen({ route, navigation }) {
   const insets = useSafeAreaInsets();
   const { statementId, feeItems: initialFeeItems, quote: initialQuote } = route.params;
 
-  console.log('FEE ITEMS COUNT:', initialFeeItems.length);
-  console.log('SAMPLE FEE ITEM:', JSON.stringify(initialFeeItems[0], null, 2));
-
   const [feeItems, setFeeItems]       = useState(initialFeeItems.map(f => ({ ...f })));
   const [liveQuote, setLiveQuote]     = useState(initialQuote ?? null);
   const [expandedIdx, setExpandedIdx] = useState(null);
@@ -89,7 +86,7 @@ export default function CategoryReviewScreen({ route, navigation }) {
   }, [feeItems]);
 
   const handleRecategorise = useCallback(async (feeIdx, newCat) => {
-    const updated = feeItems.map((f, i) => i === feeIdx ? { ...f, category: newCat } : f);
+    const updated = feeItems.map((f, i) => i === feeIdx ? { ...f, category: newCat, category_confirmed: true } : f);
     setFeeItems(updated);
     setExpandedIdx(null);
     setRecalculating(true);
